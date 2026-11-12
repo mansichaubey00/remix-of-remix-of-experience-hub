@@ -2,8 +2,8 @@
 import { createClient } from "@supabase/supabase-js";
 import { describe, expect, it } from "vitest";
 
-const url = import.meta.env.VITE_SUPABASE_URL as string;
-const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
+const url = import.meta.env['VITE_SUPABASE_URL'] as string;
+const key = import.meta.env['VITE_SUPABASE_PUBLISHABLE_KEY'] as string;
 const anon = createClient(url, key, { auth: { persistSession: false } });
 
 const story = {
