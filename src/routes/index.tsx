@@ -91,7 +91,6 @@ const trending = [
 ];
 
 function Index() {
-  const [query, setQuery] = useState("");
   const [showFilters, setShowFilters] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const [saved, setSaved] = useState<number[]>([]);
@@ -101,18 +100,13 @@ function Index() {
 
   const companyOptions = course ? companiesByCourse[course] : courses.flatMap((item) => companiesByCourse[item]);
 
-  const filtered = useMemo(() => {
-    const normalized = query.trim().toLowerCase();
-    const matches = experiences.filter(
-      (item) =>
-        (!course || item.course === course) &&
-        (!company || item.company === company) &&
-        [item.company, item.course, item.role, item.location, item.title].some((value) =>
-          value.toLowerCase().includes(normalized),
-        ),
-    );
-    return [...matches].sort((a, b) => b.helpful - a.helpful);
-  }, [query, course, company]);
+  const filtered = useMemo(
+    () =>
+      experiences
+        .filter((item) => (!course || item.course === course) && (!company || item.company === company))
+        .sort((a, b) => b.helpful - a.helpful),
+    [course, company],
+  );
 
   return (
     <main className="min-h-screen bg-background text-foreground">
@@ -168,24 +162,6 @@ function Index() {
                 )}
               </div>
             )}
-            <div className="mt-5 flex max-w-2xl items-center rounded-lg border border-input bg-background p-2 shadow-sm focus-within:ring-2 focus-within:ring-ring/30">
-              <Search className="ml-2 size-5 shrink-0 text-muted-foreground" />
-              <Input
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search companies or courses"
-                aria-label="Search companies"
-                className="h-11 border-0 bg-transparent text-base shadow-none focus-visible:ring-0"
-              />
-              {query && (
-                <Button size="icon" variant="ghost" aria-label="Clear search" onClick={() => setQuery("")}>
-                  <X />
-                </Button>
-              )}
-              <Button className="hidden sm:inline-flex" onClick={() => document.querySelector("#experiences")?.scrollIntoView({ behavior: "smooth" })}>
-                Search
-              </Button>
-            </div>
           </div>
         </div>
       </section>
@@ -238,7 +214,7 @@ function Index() {
               <div className="border-y border-border py-16 text-center">
                 <Search className="mx-auto size-7 text-muted-foreground" />
                 <h3 className="mt-4 font-semibold">No experiences found</h3>
-                <p className="mt-1 text-sm text-muted-foreground">Try another course, company or search.</p>
+                <p className="mt-1 text-sm text-muted-foreground">Try another course or company.</p>
               </div>
             )}
           </div>
@@ -248,7 +224,7 @@ function Index() {
               <h3 className="text-sm font-semibold">Trending companies</h3>
               <div className="mt-3 divide-y divide-border border-y border-border">
                 {trending.map((item, index) => (
-                  <button key={item.company} onClick={() => setQuery(item.company)} className="flex w-full cursor-pointer items-center gap-3 py-3.5 text-left hover:text-primary">
+                  <button key={item.company} onClick={() => { setCourse(null); setCompany(item.company); setSortBy("company"); }} className="flex w-full cursor-pointer items-center gap-3 py-3.5 text-left hover:text-primary">
                     <span className="w-4 text-xs text-muted-foreground">{index + 1}</span>
                     <span className="grid size-8 place-items-center rounded-md bg-secondary text-sm font-bold">{item.mark}</span>
                     <span className="min-w-0 flex-1"><span className="block text-sm font-medium">{item.company}</span><span className="block text-xs text-muted-foreground">{item.count} experiences</span></span>
