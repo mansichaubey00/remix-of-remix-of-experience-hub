@@ -110,79 +110,102 @@ function Index() {
 
   return (
     <main className="min-h-screen bg-background text-foreground">
+      <header id="top" className="sticky top-0 z-40 border-b border-border bg-card/90 backdrop-blur">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 lg:px-8">
+          <a href="#top" className="flex items-center gap-2.5">
+            <span className="grid size-9 place-items-center rounded-lg bg-primary text-primary-foreground"><GraduationCap className="size-5" /></span>
+            <span className="font-display text-lg font-bold tracking-tight">Student Sphere</span>
+          </a>
+          <Button className="px-4" onClick={() => setShareOpen(true)}>
+            <Sparkles /> <span className="hidden sm:inline">Share experience</span><span className="sm:hidden">Share</span>
+          </Button>
+        </div>
+      </header>
 
-      <section id="top" className="border-b border-border bg-card">
-        <div className="mx-auto max-w-7xl px-5 py-14 lg:px-8 lg:py-20">
-          <div className="max-w-3xl">
-            <Badge variant="secondary" className="mb-5 gap-1.5 border border-border bg-background text-foreground">
-              <TrendingUp className="size-3.5 text-primary" /> 12,000+ stories shared
-            </Badge>
-            <div className="mt-8 flex flex-wrap gap-2.5" aria-label="Quick actions">
-              <Button variant="outline" size="lg" className="border-border bg-background px-5 shadow-sm hover:bg-secondary" onClick={() => setShowFilters((value) => !value)}>
+      <section id="sort" className="border-b border-border bg-card">
+        <div className="mx-auto max-w-7xl px-5 py-5 lg:px-8">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <Button variant={showFilters ? "secondary" : "outline"} className="border-border" aria-expanded={showFilters} onClick={() => setShowFilters((value) => !value)}>
                 <SlidersHorizontal /> Sort
               </Button>
-              <Button size="lg" className="px-5" onClick={() => setShareOpen(true)}>
-                <Sparkles /> Share experience
-              </Button>
+              {course && (
+                <Badge variant="secondary" className="h-9 gap-1.5 rounded-md px-3 text-sm font-medium">
+                  {course}
+                  <button aria-label={`Clear ${course}`} onClick={() => { setCourse(null); setCompany(null); }} className="text-muted-foreground hover:text-foreground"><X className="size-3.5" /></button>
+                </Badge>
+              )}
+              {company && (
+                <Badge variant="secondary" className="h-9 gap-1.5 rounded-md px-3 text-sm font-medium">
+                  {company}
+                  <button aria-label={`Clear ${company}`} onClick={() => setCompany(null)} className="text-muted-foreground hover:text-foreground"><X className="size-3.5" /></button>
+                </Badge>
+              )}
             </div>
-            {showFilters && (
-              <div className="mt-4 max-w-2xl rounded-lg border border-border bg-background p-4 shadow-sm">
-                <div className="flex gap-1 rounded-md bg-secondary p-1" role="tablist" aria-label="Sort by">
-                  {(["course", "company"] as const).map((option) => (
-                    <button
-                      key={option}
-                      role="tab"
-                      aria-selected={sortBy === option}
-                      onClick={() => setSortBy(option)}
-                      className={`flex-1 rounded px-3 py-1.5 text-sm font-medium capitalize transition-colors ${sortBy === option ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}
-                    >
-                      {option}
-                    </button>
-                  ))}
-                </div>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {sortBy === "course" ? (
-                    <>
-                      <Button size="sm" variant={course === null ? "default" : "outline"} onClick={() => { setCourse(null); setCompany(null); }}>All courses</Button>
-                      {courses.map((item) => (
-                        <Button key={item} size="sm" variant={course === item ? "default" : "outline"} onClick={() => { setCourse(item); setCompany(null); }}>{item}</Button>
-                      ))}
-                    </>
-                  ) : (
-                    <>
-                      <Button size="sm" variant={company === null ? "default" : "outline"} onClick={() => setCompany(null)}>All companies</Button>
-                      {companyOptions.map((item) => (
-                        <Button key={item} size="sm" variant={company === item ? "default" : "outline"} onClick={() => setCompany(item)}>{item}</Button>
-                      ))}
-                    </>
-                  )}
-                </div>
-                {sortBy === "company" && course && (
-                  <p className="mt-3 text-xs text-muted-foreground">Showing companies that hire {course} students.</p>
+            <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
+              <TrendingUp className="size-4 text-primary" /> 12,000+ stories shared
+            </span>
+          </div>
+          {showFilters && (
+            <div className="mt-4 rounded-lg border border-border bg-background p-4">
+              <div className="flex max-w-xs gap-1 rounded-md bg-secondary p-1" role="tablist" aria-label="Sort by">
+                {(["course", "company"] as const).map((option) => (
+                  <button
+                    key={option}
+                    role="tab"
+                    aria-selected={sortBy === option}
+                    onClick={() => setSortBy(option)}
+                    className={`flex-1 rounded px-3 py-1.5 text-sm font-medium capitalize transition-colors ${sortBy === option ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}
+                  >
+                    {option}
+                  </button>
+                ))}
+              </div>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {sortBy === "course" ? (
+                  <>
+                    <Button size="sm" variant={course === null ? "default" : "outline"} onClick={() => { setCourse(null); setCompany(null); }}>All courses</Button>
+                    {courses.map((item) => (
+                      <Button key={item} size="sm" variant={course === item ? "default" : "outline"} onClick={() => { setCourse(item); setCompany(null); }}>{item}</Button>
+                    ))}
+                  </>
+                ) : (
+                  <>
+                    <Button size="sm" variant={company === null ? "default" : "outline"} onClick={() => setCompany(null)}>All companies</Button>
+                    {companyOptions.map((item) => (
+                      <Button key={item} size="sm" variant={company === item ? "default" : "outline"} onClick={() => setCompany(item)}>{item}</Button>
+                    ))}
+                  </>
                 )}
               </div>
-            )}
-          </div>
+              {sortBy === "company" && course && (
+                <p className="mt-3 text-xs text-muted-foreground">Showing companies that hire {course} students.</p>
+              )}
+            </div>
+          )}
         </div>
       </section>
 
-      <section id="experiences" className="mx-auto max-w-7xl px-5 py-10 lg:px-8 lg:py-14">
-        <div className="mb-7">
-          <p className="mb-2 text-sm font-semibold text-primary">FEATURED INTERVIEWS</p>
-          <h2 className="text-2xl font-bold md:text-3xl">Top rated experiences</h2>
+      <section id="experiences" className="mx-auto max-w-7xl px-5 py-8 lg:px-8 lg:py-12">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <p className="mb-1.5 text-xs font-semibold tracking-wider text-primary">FEATURED INTERVIEWS</p>
+            <h2 className="font-display text-2xl font-bold tracking-tight md:text-3xl">Top rated experiences</h2>
+          </div>
+          <p className="text-sm text-muted-foreground">{filtered.length} {filtered.length === 1 ? "experience" : "experiences"}</p>
         </div>
 
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px]">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-10">
           <div className="space-y-4">
             {filtered.length ? filtered.map((experience) => (
-              <article key={experience.id} className="rounded-lg border border-border bg-card p-5 transition-shadow hover:shadow-md md:p-6">
-                <div className="flex gap-4">
-                  <div className="grid size-11 shrink-0 place-items-center rounded-md bg-secondary text-lg font-bold text-primary">{experience.mark}</div>
+              <article key={experience.id} className="rounded-xl border border-border bg-card p-4 transition-shadow hover:shadow-md sm:p-5 md:p-6">
+                <div className="flex gap-3 sm:gap-4">
+                  <div className="grid size-10 shrink-0 place-items-center rounded-lg bg-accent font-display text-lg font-bold text-primary sm:size-11">{experience.mark}</div>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="font-semibold">{experience.company}</h3>
+                          <h3 className="font-display font-semibold">{experience.company}</h3>
                           {experience.featured && <Badge className="bg-primary/10 text-primary shadow-none hover:bg-primary/10">Top story</Badge>}
                         </div>
                         <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-sm text-muted-foreground">
@@ -195,7 +218,7 @@ function Index() {
                         <Bookmark className={saved.includes(experience.id) ? "fill-primary text-primary" : ""} />
                       </Button>
                     </div>
-                    <h4 className="mt-5 text-lg font-semibold leading-7">{experience.title}</h4>
+                    <h4 className="mt-4 font-display text-lg font-semibold leading-7">{experience.title}</h4>
                     <p className="mt-2 text-sm leading-6 text-muted-foreground">{experience.excerpt}</p>
                     <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
                       <div className="flex items-center gap-2 text-xs text-muted-foreground">
@@ -219,12 +242,12 @@ function Index() {
             )}
           </div>
 
-          <aside className="space-y-8">
+          <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
             <div>
               <h3 className="text-sm font-semibold">Trending companies</h3>
-              <div className="mt-3 divide-y divide-border border-y border-border">
+              <div className="mt-3 divide-y divide-border rounded-lg border border-border bg-card px-4">
                 {trending.map((item, index) => (
-                  <button key={item.company} onClick={() => { setCourse(null); setCompany(item.company); setSortBy("company"); }} className="flex w-full cursor-pointer items-center gap-3 py-3.5 text-left hover:text-primary">
+                  <button key={item.company} onClick={() => { setCourse(null); setCompany(item.company); setSortBy("company"); setShowFilters(true); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="flex w-full cursor-pointer items-center gap-3 py-3.5 text-left hover:text-primary">
                     <span className="w-4 text-xs text-muted-foreground">{index + 1}</span>
                     <span className="grid size-8 place-items-center rounded-md bg-secondary text-sm font-bold">{item.mark}</span>
                     <span className="min-w-0 flex-1"><span className="block text-sm font-medium">{item.company}</span><span className="block text-xs text-muted-foreground">{item.count} experiences</span></span>
@@ -235,7 +258,7 @@ function Index() {
             </div>
             <div className="rounded-lg bg-foreground p-6 text-background">
               <p className="text-xs font-semibold text-background/70">PAY IT FORWARD</p>
-              <h3 className="mt-3 text-xl font-semibold">Your story could help someone prepare.</h3>
+              <h3 className="mt-3 font-display text-xl font-semibold">Your story could help someone prepare.</h3>
               <p className="mt-2 text-sm leading-6 text-background/70">Share anonymously in about five minutes.</p>
               <Button className="mt-5 w-full bg-background text-foreground hover:bg-background/90" onClick={() => setShareOpen(true)}>
                 Share your experience <ArrowRight />
