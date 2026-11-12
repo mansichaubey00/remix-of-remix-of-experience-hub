@@ -6,3 +6,4 @@
 - [x] Verify search, sorting, sharing, and responsive presentation.
 - [x] Place Sort, Explore, and Share experience as buttons above the search bar; drop the company chips and the heading-side filter controls.
 - [x] Remove the top menu bar entirely and rename the product Student Sphere.
+- [x] Remove the search bar; discovery runs on Sort by course or company only.
