@@ -155,7 +155,7 @@ function Index() {
             </span>
           </div>
           {showFilters && (
-            <div className="mt-4 rounded-lg border border-border bg-background p-4">
+            <div className="mt-4">
               <div className="flex max-w-xs gap-1 rounded-md bg-secondary p-1" role="tablist" aria-label="Sort by">
                 {(["course", "company"] as const).map((option) => (
                   <button
