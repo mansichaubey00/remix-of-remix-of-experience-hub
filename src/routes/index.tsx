@@ -117,19 +117,26 @@ function Index() {
             <span className="grid size-9 place-items-center rounded-lg bg-primary text-primary-foreground"><GraduationCap className="size-5" /></span>
             <span className="font-display text-lg font-bold tracking-tight">Student Sphere</span>
           </a>
-          <Button className="px-4" onClick={() => setShareOpen(true)}>
-            <Sparkles /> <span className="hidden sm:inline">Share experience</span><span className="sm:hidden">Share</span>
-          </Button>
+          <button
+            className="flex items-center gap-1.5 font-display text-sm font-semibold text-primary transition-colors hover:text-primary/80"
+            onClick={() => setShareOpen(true)}
+          >
+            <Sparkles className="size-4" /> <span className="hidden sm:inline">Share experience</span><span className="sm:hidden">Share</span>
+          </button>
         </div>
       </header>
 
-      <section id="sort" className="border-b border-border bg-card">
+      <section id="sort" className="border-b border-border">
         <div className="mx-auto max-w-7xl px-5 py-5 lg:px-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
-              <Button variant={showFilters ? "secondary" : "outline"} className="border-border" aria-expanded={showFilters} onClick={() => setShowFilters((value) => !value)}>
-                <SlidersHorizontal /> Sort
-              </Button>
+              <button
+                className="flex items-center gap-1.5 font-display text-sm font-semibold text-foreground transition-colors hover:text-primary"
+                aria-expanded={showFilters}
+                onClick={() => setShowFilters((value) => !value)}
+              >
+                <SlidersHorizontal className="size-4" /> Sort
+              </button>
               {course && (
                 <Badge variant="secondary" className="h-9 gap-1.5 rounded-md px-3 text-sm font-medium">
                   {course}
@@ -148,7 +155,7 @@ function Index() {
             </span>
           </div>
           {showFilters && (
-            <div className="mt-4 rounded-lg border border-border bg-background p-4">
+            <div className="mt-4">
               <div className="flex max-w-xs gap-1 rounded-md bg-secondary p-1" role="tablist" aria-label="Sort by">
                 {(["course", "company"] as const).map((option) => (
                   <button
