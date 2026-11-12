@@ -10,3 +10,5 @@
 <!-- LOVABLE:END -->
 
 - Keep discovery data local to the index route until persistence is requested, because the current experience is browse-only.
+- Interview stories live in the `experiences` table; public reads and submissions go through server functions in `src/lib/experiences.functions.ts` using a publishable-key client, so RLS (approved-only reads, pending-only inserts) is the security boundary.
+- Moderation uses `user_roles` + `has_role`; the first account created is auto-granted admin by a trigger, because the owner is the only reviewer.
