@@ -224,7 +224,7 @@ function Index() {
               <h3 className="text-sm font-semibold">Trending companies</h3>
               <div className="mt-3 divide-y divide-border border-y border-border">
                 {trending.map((item, index) => (
-                  <button key={item.company} onClick={() => { setCourse(null); setCompany(item.company); }} className="flex w-full cursor-pointer items-center gap-3 py-3.5 text-left hover:text-primary">
+                  <button key={item.company} onClick={() => { setCourse(null); setCompany(item.company); setSortBy("company"); }} className="flex w-full cursor-pointer items-center gap-3 py-3.5 text-left hover:text-primary">
                     <span className="w-4 text-xs text-muted-foreground">{index + 1}</span>
                     <span className="grid size-8 place-items-center rounded-md bg-secondary text-sm font-bold">{item.mark}</span>
                     <span className="min-w-0 flex-1"><span className="block text-sm font-medium">{item.company}</span><span className="block text-xs text-muted-foreground">{item.count} experiences</span></span>
