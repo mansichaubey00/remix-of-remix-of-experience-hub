@@ -202,8 +202,8 @@ function Index() {
                 <div className="flex gap-3 sm:gap-4">
                   <div className="grid size-10 shrink-0 place-items-center rounded-lg bg-accent font-display text-lg font-bold text-primary sm:size-11">{experience.mark}</div>
                   <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div>
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
                           <h3 className="font-display font-semibold">{experience.company}</h3>
                           {experience.featured && <Badge className="bg-primary/10 text-primary shadow-none hover:bg-primary/10">Top story</Badge>}
@@ -214,7 +214,7 @@ function Index() {
                           <span className="flex items-center gap-1"><GraduationCap className="size-3.5" />{experience.course}</span>
                         </div>
                       </div>
-                      <Button size="icon" variant="ghost" aria-label={`Save ${experience.company} experience`} onClick={() => setSaved((items) => items.includes(experience.id) ? items.filter((id) => id !== experience.id) : [...items, experience.id])}>
+                      <Button size="icon" variant="ghost" className="-mr-2 -mt-1 shrink-0" aria-label={`Save ${experience.company} experience`} onClick={() => setSaved((items) => items.includes(experience.id) ? items.filter((id) => id !== experience.id) : [...items, experience.id])}>
                         <Bookmark className={saved.includes(experience.id) ? "fill-primary text-primary" : ""} />
                       </Button>
                     </div>
