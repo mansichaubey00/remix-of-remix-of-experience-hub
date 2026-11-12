@@ -309,7 +309,8 @@ function ShareDialog({ onClose }: { onClose: () => void }) {
     difficulty: "Medium" as (typeof difficulties)[number],
     outcome: "Offer" as (typeof outcomes)[number],
   });
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  type ErrorKey = "company" | "role" | "title" | "body" | "form";
+  const [errors, setErrors] = useState<Partial<Record<ErrorKey, string>>>({});
   const [done, setDone] = useState(false);
 
   const mutation = useMutation({
@@ -331,8 +332,8 @@ function ShareDialog({ onClose }: { onClose: () => void }) {
     event.preventDefault();
     const parsed = submissionSchema.safeParse(form);
     if (!parsed.success) {
-      const next: Record<string, string> = {};
-      parsed.error.issues.forEach((issue) => { next[String(issue.path[0])] ??= issue.message; });
+      const next: Partial<Record<ErrorKey, string>> = {};
+      parsed.error.issues.forEach((issue) => { const k = String(issue.path[0]) as ErrorKey; next[k] ??= issue.message; });
       setErrors(next);
       return;
     }
