@@ -5,6 +5,7 @@ import {
   ArrowRight,
   Bookmark,
   BriefcaseBusiness,
+  ChevronLeft,
   CheckCircle2,
   Clock3,
   GraduationCap,
@@ -115,6 +116,9 @@ function Index() {
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <div className="flex h-16 items-center justify-between gap-3">
             <div className="flex min-w-0 items-center gap-2">
+              <Link to="/" aria-label="Back to home" className="grid size-10 shrink-0 place-items-center rounded-full border border-border bg-card text-foreground shadow-sm transition-all hover:border-primary/40 hover:text-primary">
+                <ChevronLeft className="size-5" />
+              </Link>
               <button
                 className="flex h-10 items-center gap-2 rounded-full border border-border bg-card px-4 font-display text-sm font-semibold text-foreground shadow-sm transition-all hover:border-primary/40 hover:text-primary"
                 aria-expanded={showFilters}
