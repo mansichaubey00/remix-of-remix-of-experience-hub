@@ -38,15 +38,15 @@ const experiencesQuery = queryOptions({
   queryFn: () => listApprovedExperiences(),
 });
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/placement")({
   head: () => ({
     meta: [
-      { title: "Student Sphere — Real Interview Experiences" },
+      { title: "Placement Interview Experiences — Student Sphere" },
       {
         name: "description",
         content: "Read real interview experiences by course and company, shared by students who've been through them.",
       },
-      { property: "og:title", content: "Student Sphere — Real Interview Experiences" },
+      { property: "og:title", content: "Placement Interview Experiences — Student Sphere" },
       {
         property: "og:description",
         content: "Interview experiences from B.Tech, MBA, BCA, Journalism students and more — sorted by course and company.",
@@ -277,6 +277,7 @@ function Index() {
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between lg:px-8">
           <span>© 2026 Student Sphere. Built on honest experiences.</span>
           <div className="flex gap-5">
+            <Link to="/" className="hover:text-foreground">Home</Link>
             <a href="#top" className="hover:text-foreground">Community guidelines</a>
             <a href="#top" className="hover:text-foreground">Privacy</a>
             <Link to="/admin" className="hover:text-foreground">Review stories</Link>
