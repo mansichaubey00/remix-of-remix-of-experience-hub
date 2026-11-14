@@ -200,9 +200,9 @@ function Index() {
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-10">
           <div className="space-y-4">
             {filtered.length ? filtered.map((experience) => (
-              <article key={experience.id} className="rounded-xl border border-border bg-card p-4 transition-shadow hover:shadow-md sm:p-5 md:p-6">
+              <article key={experience.id} className="rounded-2xl border border-border/70 bg-card p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg sm:p-5 md:p-6">
                 <div className="flex gap-3 sm:gap-4">
-                  <div className="grid size-10 shrink-0 place-items-center rounded-lg bg-accent font-display text-lg font-bold text-primary sm:size-11">{experience.company.charAt(0).toUpperCase()}</div>
+                  <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent font-display text-lg font-bold text-primary sm:size-11">{experience.company.charAt(0).toUpperCase()}</div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
@@ -249,7 +249,7 @@ function Index() {
             {trending.length > 0 && (
               <div>
                 <h3 className="text-sm font-semibold">Trending companies</h3>
-                <div className="mt-3 divide-y divide-border rounded-lg border border-border bg-card px-4">
+                <div className="mt-3 divide-y divide-border rounded-xl border border-border/70 bg-card px-4 shadow-sm">
                   {trending.map((item, index) => (
                     <button key={item.company} onClick={() => { setCourse(null); setCompany(item.company); setSortBy("company"); setShowFilters(true); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="flex w-full cursor-pointer items-center gap-3 py-3.5 text-left hover:text-primary">
                       <span className="w-4 text-xs text-muted-foreground">{index + 1}</span>
@@ -261,7 +261,7 @@ function Index() {
                 </div>
               </div>
             )}
-            <div className="rounded-lg bg-foreground p-6 text-background">
+            <div className="rounded-2xl bg-foreground p-6 text-background shadow-lg">
               <p className="text-xs font-semibold text-background/70">PAY IT FORWARD</p>
               <h3 className="mt-3 font-display text-xl font-semibold">Your story could help someone prepare.</h3>
               <p className="mt-2 text-sm leading-6 text-background/70">Share anonymously in about five minutes.</p>
