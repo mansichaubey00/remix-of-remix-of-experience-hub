@@ -34,8 +34,9 @@ function Home() {
   return (
     <main className="relative min-h-screen overflow-hidden bg-background text-foreground">
       <div className="relative mx-auto flex min-h-screen max-w-6xl flex-col justify-center px-5 py-14 lg:px-8">
-        <p className="text-center text-xs font-semibold tracking-[0.2em] text-primary">CHOOSE WHERE TO START</p>
-        <div className="mt-8 grid gap-5 md:grid-cols-3">
+        <h1 className="text-center font-display text-5xl font-bold tracking-tight md:text-7xl">Student Sphere</h1>
+        <p className="mt-4 text-center text-xs font-semibold tracking-[0.2em] text-primary">CHOOSE WHERE TO START</p>
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
           {options.map(({ to, label, title, text, icon: Icon, number }) => (
             <Link
               key={to}
