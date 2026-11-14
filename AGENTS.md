@@ -9,6 +9,6 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-- Keep discovery data local to the index route until persistence is requested, because the current experience is browse-only.
+- `/` is a hub of section cards (PYQ, Notes, Placement); each section is its own route, and the interview-experience browser lives at `/placement`, so new sections get their own route file rather than growing the home page.
 - Interview stories live in the `experiences` table; public reads and submissions go through server functions in `src/lib/experiences.functions.ts` using a publishable-key client, so RLS (approved-only reads, pending-only inserts) is the security boundary.
 - Moderation uses `user_roles` + `has_role`; the first account created is auto-granted admin by a trigger, because the owner is the only reviewer.
