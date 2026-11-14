@@ -54,7 +54,7 @@ function Home() {
                 <span className="font-display text-sm font-semibold text-muted-foreground">{number}</span>
                 <h2 className="mt-1 font-display text-4xl font-bold tracking-tight md:text-5xl">{label}</h2>
                 <p className="mt-3 font-medium">{title}</p>
-                <p className="mt-1 text-sm leading-6 text-muted-foreground">{text}</p>
+                <p className="mt-1 min-h-12 text-sm leading-6 text-muted-foreground">{text}</p>
               </div>
             </Link>
           ))}
