@@ -17,6 +17,11 @@ describe("App routing", () => {
 });
 
 describe("Home options", () => {
+  it("opens the connected Notes entry page at /notes", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/notes").at(-1)?.routeId).toBe("/notes");
+  });
+
   it("opens the interview experiences page at /placement", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(router.matchRoutes("/placement").at(-1)?.routeId).toBe("/placement");

@@ -11,3 +11,6 @@
 
 - [x] Add a quote under the Student Sphere title and team names (Mansi, Shavni, Pallavi, Nidhi) in the home footer.
 - [x] Give each home card its own illustration and lay the cards out in two rows of two.
+- [x] Inspect the referenced Notes interface and file-access checks.
+- [x] Connect Notes with same-tab navigation without forwarding session tokens.
+- [ ] Replace the restricted Notes preview with its published address and verify signed-in browsing, uploads, and downloads; waiting for the source project's public address and access.
