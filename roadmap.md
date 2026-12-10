@@ -8,3 +8,6 @@
 - [x] Remove the top menu bar entirely and rename the product Student Sphere.
 - [x] Remove the search bar; discovery runs on Sort by course or company only.
 - [x] Add a home page with three cards (PYQ, Notes, Placement); Placement opens the interview experiences page.
+
+- [x] Add a quote under the Student Sphere title and team names (Mansi, Shavni, Pallavi, Nidhi) in the home footer.
+- [x] Give each home card its own illustration and lay the cards out in two rows of two.
