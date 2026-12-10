@@ -30,12 +30,18 @@ const options: Option[] = [
   { to: "/placement", label: "Placement", title: "Interview experiences", text: "Real stories from students who cracked the interview.", icon: BriefcaseBusiness, number: "03" },
 ];
 
+const team = ["Mansi", "Shavni", "Pallavi", "Nidhi"];
+
 function Home() {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-background text-foreground">
-      <div className="relative mx-auto flex min-h-screen max-w-6xl flex-col justify-center px-5 py-14 lg:px-8">
+    <main className="relative flex min-h-screen flex-col overflow-hidden bg-background text-foreground">
+      <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-5 py-14 lg:px-8">
         <h1 className="text-center font-display text-5xl font-bold tracking-tight md:text-7xl">Student Sphere</h1>
-        <p className="mt-4 text-center text-xs font-semibold tracking-[0.2em] text-primary">CHOOSE WHERE TO START</p>
+        <p className="mx-auto mt-4 max-w-xl text-center font-display text-base italic leading-7 text-muted-foreground md:text-lg">
+          “Success is the sum of small efforts, repeated day in and day out.”
+        </p>
+        <p className="mt-1.5 text-center text-xs font-medium tracking-wide text-muted-foreground/80">— Robert Collier</p>
+        <p className="mt-8 text-center text-xs font-semibold tracking-[0.2em] text-primary">CHOOSE WHERE TO START</p>
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {options.map(({ to, label, title, text, icon: Icon, number }) => (
             <Link
@@ -61,6 +67,21 @@ function Home() {
           ))}
         </div>
       </div>
+
+      <footer className="border-t border-border/70 bg-card">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-2 px-5 py-6 text-center lg:px-8">
+          <p className="text-sm text-muted-foreground">
+            Built by{" "}
+            {team.map((name, index) => (
+              <span key={name}>
+                <span className="font-medium text-foreground">{name}</span>
+                {index < team.length - 1 && <span className="text-muted-foreground"> · </span>}
+              </span>
+            ))}
+          </p>
+          <p className="text-xs text-muted-foreground/80">© 2026 Student Sphere</p>
+        </div>
+      </footer>
     </main>
   );
 }
