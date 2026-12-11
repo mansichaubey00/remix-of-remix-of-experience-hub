@@ -179,3 +179,39 @@
 .noteswap-lines { background-image: var(--noteswap-lines); }
 .noteswap-marker { background-image: var(--noteswap-marker); }
 .noteswap-paper { box-shadow: var(--noteswap-paper-shadow); }
+
+/* GEU PYQ Vault retains its paper, ink and dotted-archive visual identity. */
+.geu-pyq {
+  --background: oklch(0.97 0.015 85);
+  --foreground: oklch(0.22 0.04 255);
+  --card: oklch(0.99 0.008 85);
+  --primary: oklch(0.28 0.07 255);
+  --primary-foreground: oklch(0.99 0.008 85);
+  --accent: oklch(0.62 0.19 35);
+  --accent-foreground: oklch(0.99 0.008 85);
+  --muted-foreground: oklch(0.48 0.03 255);
+  --border: oklch(0.85 0.03 85);
+  --input: var(--primary);
+  --ring: var(--accent);
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  background-image: radial-gradient(color-mix(in oklab, var(--primary) 7%, transparent) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.geu-pyq .font-display { font-family: var(--font-display); }
+.geu-pyq .font-mono { font-family: var(--font-mono); }
+.geu-paper-card {
+  border: 1px solid var(--primary);
+  border-radius: 0;
+  background: var(--card);
+  box-shadow: 4px 4px 0 var(--primary);
+}
+.geu-paper-card-hover {
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+.geu-paper-card-hover:hover,
+.geu-paper-card-hover:focus-visible {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--primary);
+}

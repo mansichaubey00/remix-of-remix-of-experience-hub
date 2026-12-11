@@ -17,3 +17,5 @@
 - [ ] Verify private uploads and downloads; requires a NoteSwap test account with permission to create records.
 
 - [x] Recreate the original NoteSwap interface inside Student Sphere with a back-to-home option.
+- [x] Recreate the GEU PYQ Vault directory with all 14 courses, search, same-tab course pages, and back-to-home navigation.
+- [x] Verify PYQ course search, embedded paper navigation, responsive layout, and token-free destinations.
