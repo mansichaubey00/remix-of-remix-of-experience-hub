@@ -151,3 +151,31 @@
     font: inherit;
   }
 }
+
+/* NoteSwap keeps its original visual identity without changing other sections. */
+.noteswap {
+  --background: oklch(0.975 0.015 85);
+  --foreground: oklch(0.24 0.05 260);
+  --card: oklch(0.995 0.008 85);
+  --primary: oklch(0.3 0.09 262);
+  --primary-foreground: oklch(0.98 0.01 85);
+  --accent: oklch(0.65 0.17 35);
+  --accent-foreground: oklch(0.98 0.01 85);
+  --muted-foreground: oklch(0.5 0.03 260);
+  --border: oklch(0.87 0.025 85);
+  --input: var(--border);
+  --ring: var(--primary);
+  --noteswap-highlight: oklch(0.9 0.16 98);
+  --noteswap-paper-shadow: 0 1px 0 var(--border), 0 12px 30px -18px color-mix(in oklab, var(--primary) 40%, transparent);
+  --noteswap-lines: repeating-linear-gradient(to bottom, transparent 0 31px, color-mix(in oklab, var(--primary) 9%, transparent) 31px 32px);
+  --noteswap-marker: linear-gradient(transparent 55%, var(--noteswap-highlight) 55% 92%, transparent 92%);
+  font-family: "Manrope", system-ui, sans-serif;
+}
+.noteswap h1, .noteswap h2, .noteswap h3, .noteswap-display, .noteswap-brand {
+  font-family: "Fraunces", Georgia, serif;
+  letter-spacing: 0;
+}
+.noteswap-brand { font-size: 1.25rem; font-weight: 600; }
+.noteswap-lines { background-image: var(--noteswap-lines); }
+.noteswap-marker { background-image: var(--noteswap-marker); }
+.noteswap-paper { box-shadow: var(--noteswap-paper-shadow); }

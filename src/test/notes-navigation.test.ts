@@ -3,11 +3,11 @@ import { notesDestination } from "@/lib/notes-navigation";
 
 describe("connected Notes navigation", () => {
   it("opens the referenced project's library", () => {
-    expect(notesDestination("library")).toBe("https://id-preview--9084174c-f602-4ffd-91f0-cb5fffe2edec.lovable.app/library");
+    expect(notesDestination("library")).toBe("https://noteswap-blue.vercel.app/library");
   });
 
   it("opens uploads on the same trusted destination", () => {
-    expect(notesDestination("upload")).toBe("https://id-preview--9084174c-f602-4ffd-91f0-cb5fffe2edec.lovable.app/upload");
+    expect(notesDestination("upload")).toBe("https://noteswap-blue.vercel.app/upload");
   });
 
   it("never forwards session tokens, return URLs or fragments", () => {
