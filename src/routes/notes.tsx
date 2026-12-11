@@ -54,18 +54,14 @@ function NotesPage() {
       {view === "home" ? (
         <>
           <section className="noteswap-lines border-b border-border">
-            <div className="mx-auto max-w-6xl px-5 py-24 md:py-32">
-              <p className="text-sm font-semibold uppercase tracking-widest text-accent">Study smarter, together</p>
-              <h1 className="mt-4 max-w-3xl text-5xl font-semibold leading-[1.05] md:text-7xl">Your notes are <span className="noteswap-marker">worth something.</span></h1>
-              <p className="mt-6 max-w-xl text-lg leading-7 text-muted-foreground">Upload what you’ve written, earn credits, and spend them on the best notes from other students — rated and reviewed by the community.</p>
-              <p className="mt-3 max-w-2xl text-sm leading-5 text-muted-foreground">New here? The library already has free pre-uploaded notes on Python, DSA, web development and more.</p>
-              <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mx-auto max-w-6xl px-5 py-6">
+              <div className="flex flex-wrap gap-3">
                 <Button asChild size="lg"><Link to="/notes" search={{ view: "library" }}>Browse notes</Link></Button>
                 <Button asChild size="lg" variant="outline"><Link to="/notes" search={{ view: "upload" }}>Upload &amp; earn</Link></Button>
               </div>
             </div>
           </section>
-          <section className="mx-auto max-w-6xl px-5 py-20">
+          <section className="mx-auto max-w-6xl px-5 pt-6 pb-10">
             <h2 className="text-3xl font-semibold">How credits work</h2>
             <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {creditDetails.map((detail) => (
