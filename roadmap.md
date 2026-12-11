@@ -14,7 +14,8 @@
 - [x] Inspect the referenced Notes interface and file-access checks.
 - [x] Connect Notes with same-tab navigation without forwarding session tokens.
 - [x] Replace the restricted Notes preview with the provided published address.
-- [ ] Verify private uploads and downloads; requires a NoteSwap test account with permission to create records.
+- [x] Verify NoteSwap automatic guest sign-in, test upload (+20 credits), and unlock (−10 credits) with disposable accounts.
+- [ ] Verify NoteSwap downloads; blocked by the original published NoteSwap service's missing backend configuration, which disables the download button.
 
 - [x] Recreate the original NoteSwap interface inside Student Sphere with a back-to-home option.
 - [x] Recreate the GEU PYQ Vault directory with all 14 courses, search, same-tab course pages, and back-to-home navigation.
